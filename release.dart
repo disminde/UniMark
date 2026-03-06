@@ -44,13 +44,13 @@ void main(List<String> args) {
     // 如果报错，可以尝试改成 ['pub', 'global', 'run', 'cider', 'bump', type, '--bump-build']
     print('🔄 正在升级版本号...');
     if (type == 'build') {
-      runCommand('cider', ['bump', 'build']);
+      runCommand('dart', ['pub', 'global', 'run', 'cider', 'bump', 'build']);
     } else {
-      runCommand('cider', ['bump', type, '--bump-build']);
+      runCommand('dart', ['pub', 'global', 'run', 'cider', 'bump', type, '--bump-build']);
     }
 
     // 4. 获取新版本号
-    final versionResult = runCommand('cider', ['version']);
+    final versionResult = runCommand('dart', ['pub', 'global', 'run', 'cider', 'version']);
     final newVersion = versionResult.stdout.toString().trim();
     print('✅ 版本已更新为: $newVersion');
 
